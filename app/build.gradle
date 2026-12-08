@@ -6,7 +6,7 @@ plugins {
 base { archivesName = "Moon-Temp-Email" }
 android {
   namespace 'com.moon.tempemail'
-  compileSdk 35
+  compileSdk 36
   defaultConfig {
     applicationId "com.moon.tempemail"
     minSdk 26
