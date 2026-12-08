@@ -6,11 +6,11 @@ plugins {
 base { archivesName = "Moon-Temp-Email" }
 android {
   namespace 'com.moon.tempemail'
-  compileSdk 34
+  compileSdk 35
   defaultConfig {
     applicationId "com.moon.tempemail"
     minSdk 26
-    targetSdk 34
+    targetSdk 35
     versionCode 1
     versionName "1.0"
   }
@@ -21,7 +21,7 @@ android {
 dependencies {
   implementation 'androidx.appcompat:appcompat:1.7.0'
   implementation 'com.startapp:inapp-sdk:5.+'
-  implementation platform('com.google.firebase:firebase-bom:33.1.0')
+  implementation platform('com.google.firebase:firebase-bom:33.7.0')
   implementation 'com.google.firebase:firebase-firestore-ktx'
   implementation 'com.google.firebase:firebase-auth-ktx'
   implementation 'com.squareup.okhttp3:okhttp:4.12.0'
