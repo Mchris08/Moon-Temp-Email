@@ -1,0 +1,8 @@
+<resources>
+  <style name="AppTheme" parent="Theme.AppCompat.NoActionBar">
+    <item name="android:windowBackground">@color/moon_bg</item>
+    <item name="android:statusBarColor">@color/moon_bg</item>
+    <item name="android:navigationBarColor">@color/moon_bg</item>
+    <item name="android:textColor">@color/moon_text</item>
+  </style>
+</resources>

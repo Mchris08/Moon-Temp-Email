@@ -1,0 +1,7 @@
+<resources>
+  <color name="moon_bg">#0B1026</color>
+  <color name="moon_card">#151C3B</color>
+  <color name="moon_gold">#F5C542</color>
+  <color name="moon_text">#E8ECFF</color>
+  <color name="moon_muted">#8E98C4</color>
+</resources>

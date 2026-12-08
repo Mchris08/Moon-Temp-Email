@@ -1,0 +1,5 @@
+rules_version = '2';
+service cloud.firestore { match /databases/{db}/documents {
+  match /config/app { allow read: if true; allow write: if request.auth.token.email == "cmutumwapavi@gmail.com"; }
+  match /users/{u} { allow read, write: if request.auth.uid == u; }
+}}

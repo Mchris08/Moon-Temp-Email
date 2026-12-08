@@ -1,0 +1,36 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moon Admin</title></head>
+<body style="font-family:sans-serif;max-width:480px;margin:auto;padding:12px;background:#0B1026;color:#E8ECFF">
+<h2 style="color:#F5C542">🌙 Moon Temp Email - Admin</h2>
+<div id="loginBox">
+  <input id="em" placeholder="email"><br><input id="pw" type="password" placeholder="password"><br>
+  <button onclick="doLogin()">Login</button>
+</div>
+<div id="panel" style="display:none">
+  <p>Coins per ad<br><input id="cpa" type="number"></p>
+  <p>Email price (coins)<br><input id="price" type="number"></p>
+  <p>Notice<br><textarea id="notice" rows="3" style="width:100%"></textarea></p>
+  <p>Social links (Name=URL, one per line)<br><textarea id="social" rows="5" style="width:100%"></textarea></p>
+  <button onclick="save()">Save</button>
+</div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+const firebaseConfig = { /* PASTE YOUR FIREBASE WEB CONFIG HERE */ };
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app), db=getFirestore(app), ref=doc(db,"config","app");
+const $=id=>document.getElementById(id);
+window.doLogin=async()=>{
+  try{ await signInWithEmailAndPassword(auth,$("em").value,$("pw").value);}catch(e){alert(e.message);return;}
+  $("loginBox").style.display="none";$("panel").style.display="block";
+  const d=(await getDoc(ref)).data()||{};
+  $("cpa").value=d.coinsPerAd||1;$("price").value=d.emailPrice||10;$("notice").value=d.notice||"";
+  $("social").value=Object.entries(d.social||{}).map(([k,v])=>k+"="+v).join("\n");
+};
+window.save=async()=>{
+  const s={};
+  $("social").value.split("\n").forEach(l=>{const [k,...v]=l.split("=");if(k&&v.length)s[k.trim()]=v.join("=").trim();});
+  await setDoc(ref,{coinsPerAd:+$("cpa").value,emailPrice:+$("price").value,notice:$("notice").value,social:s});
+  alert("Saved");
+};
+</script></body></html>

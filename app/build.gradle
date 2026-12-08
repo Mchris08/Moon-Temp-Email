@@ -1,0 +1,28 @@
+plugins {
+  id 'com.android.application'
+  id 'org.jetbrains.kotlin.android'
+  id 'com.google.gms.google-services'
+}
+base { archivesName = "Moon-Temp-Email" }
+android {
+  namespace 'com.moon.tempemail'
+  compileSdk 34
+  defaultConfig {
+    applicationId "com.moon.tempemail"
+    minSdk 26
+    targetSdk 34
+    versionCode 1
+    versionName "1.0"
+  }
+  buildTypes { release { minifyEnabled false } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+  kotlinOptions { jvmTarget = '17' }
+}
+dependencies {
+  implementation 'androidx.appcompat:appcompat:1.7.0'
+  implementation 'com.startapp:inapp-sdk:5.+'
+  implementation platform('com.google.firebase:firebase-bom:33.1.0')
+  implementation 'com.google.firebase:firebase-firestore-ktx'
+  implementation 'com.google.firebase:firebase-auth-ktx'
+  implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+}
