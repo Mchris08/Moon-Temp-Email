@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "9880800384",
+    "project_id": "moon-temp-email",
+    "storage_bucket": "moon-temp-email.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:9880800384:android:716410f163f7174ab72a65",
+        "android_client_info": {
+          "package_name": "com.moon.tempemail"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBKkwcdayjAN_kWjOr7C1RlNDqxUbnhqGM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
