@@ -16,13 +16,6 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
-      - name: Add google-services.json
-        env:
-          GSJ: ${{ secrets.GOOGLE_SERVICES_JSON }}
-        run: |
-          test -n "$GSJ" || { echo "Secret GOOGLE_SERVICES_JSON is empty or missing"; exit 1; }
-          echo "$GSJ" | base64 -d > app/google-services.json
-          python3 -c "import json;d=json.load(open('app/google-services.json'));print('Packages in file:',[c['client_info']['android_client_info']['package_name'] for c in d['client']])"
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
