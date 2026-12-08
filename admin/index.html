@@ -30,7 +30,7 @@ window.doLogin=async()=>{
 window.save=async()=>{
   const s={};
   $("social").value.split("\n").forEach(l=>{const [k,...v]=l.split("=");if(k&&v.length)s[k.trim()]=v.join("=").trim();});
-  await setDoc(ref,{coinsPerAd:+$("cpa").value,emailPrice:+$("price").value,notice:$("notice").value,social:s});
+  try{ await setDoc(ref,{coinsPerAd:+$("cpa").value,emailPrice:+$("price").value,notice:$("notice").value,social:s}); }catch(e){alert("ERROR: "+e.message);return;}
   alert("Saved");
 };
 </script></body></html>
